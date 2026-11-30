@@ -1,7 +1,7 @@
 window.GrimoireConfig = Object.freeze({
   "supabaseUrl": "https://cbfcmtgvxlvfkjhppufq.supabase.co",
-  "supabaseKey": "COLLE_ICI_TA_CLE_PUBLISHABLE",
-  "authEmailDomain": "COLLE_ICI_LA_VALEUR_DU_SECRET_AUTHEMAILDOMAIN",
+  "supabaseKey": "sb_publishable_LH8TZ7ANKc6SP8eJ4tj7eg_FwJrz9J5",
+  "authEmailDomain": "grimoire.invalid",
   "sections": [
     "citoyens",
     "biblio",
