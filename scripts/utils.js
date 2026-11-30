@@ -1,7 +1,7 @@
 // ══════════════════════════════════════════════════════════════════════
 //  TRI
 // ══════════════════════════════════════════════════════════════════════
-const GRADE_ORDER=["Commandeur de l'Aube","Sénéchal de l'Aube","Exécuteur de la Garde","Traqueur de la Garde","Patrouilleur de la Garde","Aumônier de la Garde","Aspirant de la Garde"];
+const GRADE_ORDER=["Commandeur de l'Aube","Sénéchal de l'Aube","Exécuteur de la Garde","Traqueur de la Garde","Patrouilleur de la Garde","Aspirant de la Garde"];
 const SPECIALITE_ORDER=["Sans spécialité","Minage","Menuiserie","Forge","Alchimie","Chasse","Cuisine","Couture","Guerrier"];
 const PEINE_ORDER=['Infraction mineure','Infraction majeure','Crime','Crime capital','Haute trahison'];
 const DIGNITES_ORDRE=[

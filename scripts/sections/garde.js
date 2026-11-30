@@ -43,7 +43,7 @@ function renderOrganigramme(){
   const total = gardeRows.length;
   const count = (grades) => grades.reduce((s,g)=>(byGrade[g]||[]).length+s,0);
   const countSpecialites = (specialites) => specialites.reduce((s,g)=>(bySpecialite[g]||[]).length+s,0);
-  const POSTES_ENCADRES = 31;
+  const POSTES_ENCADRES = 30;
 
   // Chaque palier porte sa propre teinte d'accent, du plus clair (commandement)
   // au plus sourd (troupe) — les spécialités sortent de la chaîne et portent une teinte à part.
@@ -54,8 +54,8 @@ function renderOrganigramme(){
       grades:[['Exécuteur de la Garde',4]] },
     { label:'Sous-officiers',     total:6,  accent:'#54402A',           accentLight:'#BCA67C', bg:'var(--parch)',
       grades:[['Traqueur de la Garde',6]] },
-    { label:'Troupe',             total:19, accent:'#3D2F1F',           accentLight:'#A8927A', bg:'var(--parch)',
-      grades:[['Patrouilleur de la Garde',null],['Aumônier de la Garde',1],['Aspirant de la Garde',null]] },
+    { label:'Troupe',             total:18, accent:'#3D2F1F',           accentLight:'#A8927A', bg:'var(--parch)',
+      grades:[['Patrouilleur de la Garde',null],['Aspirant de la Garde',null]] },
     { label:'Spécialités',        total:null, accent:'#4A3B28',         accentLight:'#B0A080', bg:'var(--parch-dark)', by:'specialite',
       grades:[['Sans spécialité','—'],['Minage','—'],['Menuiserie','—'],['Forge','—'],['Alchimie','—'],['Chasse','—'],['Cuisine','—'],['Couture','—'],['Guerrier','—']] },
   ];
@@ -64,7 +64,7 @@ function renderOrganigramme(){
     <div style="text-align:center;margin-bottom:2rem;">
       <p style="font-family:'Eagle Lake',serif;font-size:1.15rem;color:var(--green-dark);letter-spacing:.1em;">HIÉRARCHIE DE LA GARDE DE L'AUBE</p>
       <p style="font-family:'IM Fell English',serif;font-style:italic;font-size:1rem;color:var(--ink-mid);margin-top:.3rem;">
-        Effectif actuel : <strong style="color:var(--green-dark);">${total}</strong> membres pour ${POSTES_ENCADRES} postes encadrés (Patrouilleurs, Aumônier et Aspirants partagent le même quota de Troupe ; rôles spécialisés illimités à part)
+        Effectif actuel : <strong style="color:var(--green-dark);">${total}</strong> membres pour ${POSTES_ENCADRES} postes encadrés (Patrouilleurs et Aspirants partagent le même quota de Troupe ; rôles spécialisés illimités à part)
       </p>
       <div style="height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:.85rem auto 0;max-width:300px;"></div>
     </div>
