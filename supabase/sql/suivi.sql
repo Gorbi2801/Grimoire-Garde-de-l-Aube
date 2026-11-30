@@ -9,6 +9,7 @@ as $$
     when 'Exécuteur de la Garde' then 3
     when 'Traqueur de la Garde' then 2
     when 'Patrouilleur de la Garde' then 1
+    when 'Aumônier de la Garde' then 1
     when 'Aspirant de la Garde' then 1
     else 0
   end;

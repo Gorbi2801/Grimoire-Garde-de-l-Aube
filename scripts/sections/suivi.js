@@ -34,6 +34,7 @@ function suiviGradeLevel(grade){
   if(normalized==="Traqueur de la Garde")return 2;
   if([
     'Patrouilleur de la Garde',
+    'Aumônier de la Garde',
     'Aspirant de la Garde',
   ].includes(normalized))return 1;
   return 0;
