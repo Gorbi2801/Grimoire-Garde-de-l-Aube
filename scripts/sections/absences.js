@@ -107,7 +107,7 @@ function renderAbsenceBadge(userId){
   const absence=absenceActiveForUser(userId);
   if(!absence)return '';
   const title=`Absent jusqu'au ${absenceDate(absence.ends_at)}`;
-  return `<span class="badge" title="${absenceEsc(title)}" style="background:rgba(122,16,16,.12);color:#7A1010;border:1px solid #7A1010;margin-left:.4rem;font-size:.78rem;">Absent</span>`;
+  return `<span class="badge badge-absent" title="${absenceEsc(title)}">Absent</span>`;
 }
 
 async function loadAbsenceCache(){

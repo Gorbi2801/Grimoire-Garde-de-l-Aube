@@ -1,0 +1,304 @@
+/* ══════════════════════════════════════════════════════════════════════
+   GRIMOIRE NOIR ET BRONZE
+   Cuir noir, ferrures de bronze, parchemin vieilli, bougies pour les présences.
+   Chargé EN DERNIER (après main.css et sections/renseignements.css) : il reprend
+   les couleurs, les polices et l'habillage sans toucher aux règles de chaque section.
+   Pour revenir à l'ancien habillage : retirer la ligne theme.css de index.html.
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  /* Reliure */
+  --cuir:#1C1A17; --cuir-2:#2A251F;
+  --bronze:#B08D57; --bronze-clair:#DCC594; --bronze-sombre:#6B5230; --bronze-texte:#B9A57E;
+  --flamme:#E59A2F;
+  --filet:#CDBB95; --champ:#F6EFDD; --champ-bord:#A88C5C;
+  /* Anciens noms, retouchés pour le parchemin vieilli */
+  --parch:#F4ECD8; --parch-dark:#EADFC4; --parch-deep:#DCCBA6;
+  --green:#2A251F; --green-light:#3A332A; --green-dark:#1C1A17;
+  --brown:#7A1010; --brown-light:#962020; --brown-dark:#4A0808;
+  --gold:#B08D57; --gold-light:#E8D3A2;
+  --ink:#2B2118; --ink-mid:#5C4A3A; --ink-faint:#4F3F2E;
+  --border-g:rgba(110,82,48,.38); --border-b:rgba(122,16,16,.35);
+  --panel:#E6DAC0;
+}
+
+body{background:var(--cuir) url('../assets/cuir_noir.jpg');font-family:'Crimson Pro',Georgia,serif;font-size:17px;line-height:1.6;color:var(--ink);}
+body::before,body::after{display:none;}
+:focus-visible{outline:2px solid var(--flamme);outline-offset:2px;}
+
+/* ── Chargement ── */
+#loader{background:rgba(16,14,12,.86);}
+#loader-msg{color:var(--bronze-clair);}
+
+/* ══ COUVERTURE : le grimoire fermé ══════════════════════════════════ */
+#couverture{
+  background:var(--cuir) url('../assets/cuir_noir.jpg');
+  flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:2.5rem 4rem;
+  text-align:left;padding:3rem clamp(1rem,4vw,4rem);overflow-y:auto;
+}
+#couverture::before{background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%);}
+#couverture::after{display:none;}
+.couv-border{border-color:rgba(176,141,87,.22);}
+.couv-border::before{border-color:rgba(176,141,87,.14);}
+.couv-corner{color:var(--bronze);opacity:.5;}
+.couv-livre{position:relative;z-index:1;flex:0 1 760px;min-width:0;perspective:1600px;animation:couv-appear .8s ease both;}
+.couv-livre img{
+  display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px 10px 10px 4px;
+  box-shadow:4px 4px 0 #2A251F,7px 7px 0 #8E7A55,9px 9px 0 #2A251F,22px 26px 50px rgba(0,0,0,.75);
+  transform-origin:left center;
+}
+.couv-livre::after{content:'';position:absolute;left:0;top:0;bottom:0;width:26px;border-radius:4px 0 0 4px;pointer-events:none;background:linear-gradient(to right,rgba(0,0,0,.55),rgba(0,0,0,0));}
+.couv-inner{flex:0 1 470px;max-width:470px;margin:0;text-align:left;align-items:flex-start;}
+.couv-blason{display:none;}
+.couv-overtitle{font-size:.85rem;letter-spacing:.14em;text-transform:none;color:#C9A56A;}
+.couv-titre{font-size:2.5rem;line-height:1.1;color:#E8D3A2;text-shadow:none;margin-bottom:.3rem;}
+.couv-orne{display:block;margin:.6rem 0 1rem;animation:couv-appear 1s ease .4s both;}
+.couv-intro{font-style:normal;font-size:1rem;line-height:1.6;color:#CDB98F;text-align:left;margin:0 0 .9rem;max-width:none;}
+.couv-annot{border:0;padding:0;margin:0 0 1.1rem;max-width:none;text-align:left;color:#B9A57E;font-size:1rem;}
+.couv-devise{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:1.06rem;letter-spacing:0;text-transform:none;color:#C9A56A;margin-bottom:1.5rem;}
+.couv-btn,.btn-login{
+  background:linear-gradient(#D2B074,#9A7745);border:1px solid #5E4628;color:#1C1A17;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #3A2E1E;
+  font-family:'Eagle Lake',serif;letter-spacing:.06em;text-transform:none;cursor:pointer;
+}
+.couv-btn{min-height:48px;padding:0 2rem;font-size:1.05rem;}
+.couv-btn:hover,.btn-login:hover{background:linear-gradient(#DDBE85,#A7834E);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 #3A2E1E,0 0 18px rgba(229,154,47,.25);}
+.couv-btn::after{display:none;}
+/* Ouverture : la couverture pivote sur sa reliure pendant le fondu */
+#couverture.couv-turning .couv-livre img{animation:couv-ouvre .7s ease-in forwards;}
+@keyframes couv-ouvre{from{transform:rotateY(0);}to{transform:rotateY(-100deg);opacity:.25;}}
+@media (max-width:900px){
+  #couverture{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;padding:2.2rem 1.2rem;gap:1.8rem;}
+  .couv-livre{flex:none;width:min(560px,100%);}
+  .couv-inner{flex:none;max-width:560px;width:100%;}
+  .couv-titre{font-size:2rem;}
+}
+
+/* ══ CONNEXION : fiche de parchemin scellée ══════════════════════════ */
+.auth-gate{background:var(--cuir) url('../assets/cuir_noir.jpg');}
+.auth-gate::before{background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.55) 100%);}
+.auth-card{
+  width:min(460px,100%);padding:1.6rem 1.7rem 1.7rem;
+  background:#E7DBC0 url('../assets/parchemin.jpg');border:1px solid #5E4628;
+  box-shadow:0 0 0 5px var(--cuir),0 0 0 6px #8E6D3E,0 16px 34px rgba(0,0,0,.6),inset 0 0 50px rgba(110,70,20,.3);
+}
+.auth-sceau{position:absolute;top:-34px;right:-28px;width:92px;height:100px;object-fit:contain;transform:rotate(10deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));pointer-events:none;}
+.auth-eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:none;color:var(--brown);}
+.auth-card h2{font-size:1.5rem;font-weight:400;color:var(--ink);}
+.auth-card p{max-width:34ch;}
+.login-row{flex-direction:column;gap:.2rem;margin-bottom:.7rem;}
+.login-label{font-family:'Eagle Lake',serif;font-size:.8rem;color:#4A3A28;}
+.login-input{min-height:44px;padding:0 .75rem;background:var(--champ);border:1px solid var(--champ-bord);font-family:'Crimson Pro',Georgia,serif;font-size:1.06rem;color:var(--ink);}
+.login-input:focus{border-color:var(--bronze-sombre);}
+.btn-login{width:100%;min-height:46px;margin-top:.3rem;font-size:1.05rem;padding:0 1rem;}
+#changePassBlock .btn-login{width:auto;margin-top:0;}
+
+/* ══ EN-TÊTE ═════════════════════════════════════════════════════════ */
+header{background:none;border-bottom:0;box-shadow:none;}
+.header-top{padding:16px clamp(16px,3vw,36px) 14px;border-bottom:3px double #9C7B48;flex-wrap:wrap;gap:12px 20px;}
+.header-emblem{gap:16px;min-width:0;}
+.header-sceau{width:66px;height:72px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));}
+.header-title h1{font-size:1.6rem;font-weight:400;letter-spacing:.04em;color:var(--bronze-clair);}
+.header-title p{font-size:1.02rem;color:var(--bronze-texte);letter-spacing:0;}
+.header-user{gap:16px;}
+.session-id{display:flex;flex-direction:column;align-items:flex-end;min-width:0;}
+.session-id .session-name{font-size:.98rem;letter-spacing:.02em;color:var(--bronze-clair);}
+.session-id #gradeLabel{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:.95rem;color:var(--bronze-texte);letter-spacing:0;}
+.btn-profile,.btn-logout{
+  min-height:44px;padding:0 1.1rem;background:rgba(0,0,0,.3);border:1px solid #8E6D3E;color:var(--bronze-clair);
+  box-shadow:inset 0 0 0 2px var(--cuir),inset 0 0 0 3px #5E4628;
+}
+.btn-profile:hover,.btn-logout:hover{background:rgba(201,165,106,.14);border-color:#C9A56A;}
+
+/* ── Chapitres (plaques de bronze) ── */
+.nav-chapitres{display:flex;flex-wrap:wrap;gap:8px;padding:16px clamp(16px,3vw,36px) 0;}
+.chap-btn{
+  min-height:42px;padding:0 20px;border:1px solid #5E4628;background:rgba(0,0,0,.28);color:#CDB585;
+  font-family:'Eagle Lake',serif;font-size:.92rem;letter-spacing:.05em;cursor:pointer;white-space:nowrap;
+}
+.chap-btn:hover{color:#E8D3A2;border-color:#8E6D3E;}
+.chap-btn.active{background:linear-gradient(#D2B074,#9A7745);border-color:#E2C98F;color:#1C1A17;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #3A2E1E;}
+.chap-btn[hidden]{display:none;}
+
+/* ── Sections du chapitre (médaillons) ── */
+.nav-sections{
+  flex-wrap:wrap;min-height:0;gap:2px;padding:10px clamp(16px,3vw,36px) 0;
+  background:none;border-bottom:0;overflow:visible;
+}
+.nav-btn{
+  min-width:0;width:132px;height:auto;padding:8px 6px 10px;gap:6px;
+  color:var(--bronze-texte);font-size:.86rem;line-height:1.2;white-space:normal;
+  border-bottom:3px solid transparent;
+}
+.nav-btn.hors-chapitre{display:none!important;}
+.nav-btn .nav-icon{width:46px;height:46px;}
+.nav-btn .nav-icon img{width:44px;height:44px;}
+.nav-letter-icon{border:0;}
+.nav-btn:hover{color:#E8D3A2;background:rgba(255,255,255,.03);}
+.nav-btn.active{color:#EAD6A6;border-bottom-color:#C9A56A;background:radial-gradient(circle at 50% 35%,rgba(229,154,47,.16),rgba(229,154,47,0) 62%);}
+.nav-btn.active .nav-icon img{filter:drop-shadow(0 0 7px rgba(229,154,47,.55));}
+
+/* ══ LA PAGE : parchemin encadré de cuir, coins de bronze ════════════ */
+.main-layout{padding:22px clamp(16px,3vw,36px) 32px;}
+.content{
+  position:relative;min-height:calc(100vh - 330px);padding:40px clamp(18px,4vw,54px) 44px;
+  background:#E7DBC0 url('../assets/parchemin.jpg');border:1px solid #5E4628;
+  box-shadow:0 0 0 6px var(--cuir),0 0 0 7px #8E6D3E,0 20px 44px rgba(0,0,0,.65),inset 0 0 80px rgba(110,70,20,.32);
+}
+.coin{
+  position:absolute;width:56px;height:56px;pointer-events:none;z-index:2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M3 53V11a8 8 0 0 1 8-8h42' fill='none' stroke='%23B08D57' stroke-width='3'/%3E%3Cpath d='M11 53V19a8 8 0 0 1 8-8h34' fill='none' stroke='%236B5230' stroke-width='1.4'/%3E%3Crect x='2' y='2' width='20' height='20' fill='%232A251F' stroke='%23C9A56A' stroke-width='2'/%3E%3Cpath d='M12 5.5l6.5 6.5-6.5 6.5-6.5-6.5z' fill='%23C9A56A'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+.coin-hg{top:-13px;left:-13px;}
+.coin-hd{top:-13px;right:-13px;transform:scaleX(-1);}
+.coin-bg{bottom:-13px;left:-13px;transform:scaleY(-1);}
+.coin-bd{bottom:-13px;right:-13px;transform:scale(-1,-1);}
+.chapitre-titre{font-family:'Eagle Lake',serif;font-size:.84rem;letter-spacing:.12em;color:var(--brown);margin-bottom:.3rem;}
+.chapitre-titre:empty{display:none;}
+
+/* En-tête de section : grand titre, sous-titre en italique, ornement */
+.sect-header{border-bottom:0;padding-bottom:0;margin-bottom:1.5rem;}
+.sect-header h2{font-size:2.25rem;font-weight:400;line-height:1.15;letter-spacing:.02em;color:var(--ink);}
+.sect-header > p{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-weight:400;font-size:1.15rem;color:var(--ink-mid);}
+.sect-header > p::after{
+  content:'';display:block;width:220px;height:16px;margin:14px 0 4px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='16' viewBox='0 0 220 16'%3E%3Cpath d='M0 8H92M128 8H220' stroke='%239C7E4E'/%3E%3Cpath d='M110 1l3 5 5 2-5 2-3 5-3-5-5-2 5-2z' fill='%238E6D3E'/%3E%3Ccircle cx='96' cy='8' r='1.8' fill='%238E6D3E'/%3E%3Ccircle cx='124' cy='8' r='1.8' fill='%238E6D3E'/%3E%3C/svg%3E") no-repeat left center;
+}
+/* Chiffres d'en-tête : plaques gravées */
+.sect-stats,.stats{gap:14px;flex-wrap:wrap;margin-top:1rem;}
+.stat-chip,.stat{
+  display:flex;flex-direction:column;justify-content:center;min-width:150px;padding:.55rem 1.1rem .65rem;
+  border:1px solid var(--champ-bord);background:rgba(255,250,235,.28);
+  box-shadow:inset 0 0 0 3px rgba(255,250,235,.35),inset 0 0 0 4px rgba(168,140,92,.45);
+  font-family:'IM Fell English',Georgia,serif;font-style:italic;font-weight:400;font-size:1rem;color:var(--ink-mid);
+}
+.stat-chip strong,.stat strong{font-family:'Eagle Lake',serif;font-style:normal;font-weight:400;font-size:1.7rem;line-height:1.2;color:var(--ink);}
+
+/* ── Tableaux : registre réglé ── */
+.table-wrap{border:0;overflow-x:auto;}
+thead th{
+  background:#E3D5B5;color:var(--ink-mid);font-weight:400;font-size:.86rem;letter-spacing:.04em;text-align:left;
+  border-right:0;border-bottom:2px solid var(--ink);padding:.6rem .8rem;
+}
+tbody tr{border-bottom:1px solid var(--filet);}
+tbody tr:nth-child(even){background:rgba(255,250,235,.2);}
+tbody tr:hover{background:rgba(110,82,48,.08);}
+tbody tr:last-child{border-bottom:2px solid var(--ink);}
+tbody td{padding:.6rem .8rem;}
+.cell-name{font-weight:600;font-size:1.06rem;}
+.cell-meta{font-weight:400;}
+.lois-cat-row td{background:var(--cuir-2);color:var(--bronze-clair);}
+.biblio-table th{background:#E3D5B5;color:var(--ink-mid);border-bottom:2px solid var(--ink);}
+.presence-logs-table .presence-log-sort{color:var(--ink-mid);}
+.presence-logs-table .presence-log-sort:hover{color:var(--ink);}
+.superadmin-selected-row{background:rgba(229,154,47,.16)!important;}
+
+/* ── Étiquettes gravées et statuts ── */
+.badge{font-family:'Crimson Pro',Georgia,serif;font-style:normal;font-size:.92rem;letter-spacing:0;padding:.02rem .5rem;border-radius:2px;}
+#page-garde .badge,#page-inventaire .badge{font-size:.95rem;padding:.02rem .55rem;}
+.badge-tag{background:rgba(255,250,235,.45);color:#3E3022;border-color:#9C7E4E;}
+.badge-absent{background:var(--brown);color:#F3E6CC;border-color:var(--brown);font-size:.74rem!important;letter-spacing:.07em;text-transform:uppercase;margin-left:.45rem;vertical-align:2px;}
+.badge-urgente{display:inline-flex;align-items:center;gap:.35rem;}
+.goutte-cire{
+  display:inline-block;width:11px;height:13px;flex:none;vertical-align:-1px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M6 .8C8.6 4.6 10.6 6.8 10.6 9.2a4.6 4.6 0 0 1-9.2 0C1.4 6.8 3.4 4.6 6 .8z' fill='%237A1010'/%3E%3Cellipse cx='4.4' cy='8.6' rx='1.1' ry='1.6' fill='%23C4574C' opacity='.7'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+
+/* ── Bougies : présence en service (allumée) ou hors service (soufflée) ── */
+.presence-dot,.presence-dot.off,.presence-dot.active{
+  width:12px;height:18px;border:0;border-radius:0;box-shadow:none;margin-right:.5rem;vertical-align:-3px;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 26'%3E%3Cpath d='M9 10.5c-1.6-1.8 1.4-3-.2-5.1-.9-1.3.3-2.5.4-3.6' fill='none' stroke='%239C8C78' stroke-linecap='round'/%3E%3Crect x='5.5' y='12' width='7' height='12' rx='1' fill='%23D9CCAD' stroke='%238E6D3E'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+.presence-dot.active{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 26'%3E%3Ccircle cx='9' cy='8' r='7.5' fill='%23E59A2F' opacity='.22'/%3E%3Cpath d='M9 1.5c2.6 3 3.2 5 3.2 6.6A3.2 3.2 0 0 1 9 11.3a3.2 3.2 0 0 1-3.2-3.2C5.8 6.5 6.6 4.6 9 1.5z' fill='%23E08A1E'/%3E%3Cpath d='M9 5.5c1.1 1.4 1.4 2.3 1.4 3a1.4 1.4 0 0 1-2.8 0c0-.7.4-1.6 1.4-3z' fill='%23F7D98B'/%3E%3Crect x='5.5' y='12' width='7' height='12' rx='1' fill='%23F2E7CC' stroke='%238E6D3E'/%3E%3C/svg%3E") no-repeat center/contain;}
+
+/* ── Boutons ── */
+.btn-action,.btn-submit,.btn-add{
+  background:var(--cuir-2);border:1px solid #8E6D3E;color:#EAD6A6;
+  box-shadow:inset 0 0 0 2px var(--cuir-2),inset 0 0 0 3px var(--bronze-sombre);
+}
+.btn-action:hover,.btn-submit:hover,.btn-add:hover{background:#3A332A;}
+.btn-action.btn-gold{background:transparent;border-color:#8E6D3E;color:#4A3A28;box-shadow:none;}
+.btn-action.btn-gold:hover{background:rgba(110,82,48,.12);color:var(--ink);}
+.btn-del{border-color:rgba(122,16,16,.55);color:var(--brown);}
+.btn-sm{border-color:var(--champ-bord);color:var(--ink-mid);}
+.btn-sort{background:var(--champ);border-color:var(--champ-bord);}
+
+/* ── Formulaires, recherche, filtres ── */
+.add-form-wrap{background:rgba(255,250,235,.3);border:1px solid var(--champ-bord);border-top:2px solid var(--cuir-2);}
+.add-form-head:hover{background:rgba(110,82,48,.08);}
+.add-form-head span{color:var(--ink);}
+.add-form-body{border-top-color:var(--filet);}
+.form-field input,.form-field select,.form-field textarea,.filter-sel,.search,.rel-sel,.missive-textarea,
+.patrouille-create-card textarea,.patrouille-card textarea,.suivi-entry-form textarea,
+.carte-filter-stack input,.carte-filter-stack select,.carte-editor-grid input,.carte-editor-grid select,.carte-editor-grid textarea,
+.add-rapport input,.add-rapport select,.add-rapport textarea,.add-relation-form select,.rens-map-picker select{
+  background:var(--champ);border:1px solid var(--champ-bord);color:var(--ink);
+}
+.search-wrap{background:var(--champ);border:1px solid var(--champ-bord);border-left:3px solid #8E6D3E;}
+.search-ico{
+  display:inline-block;width:16px;height:16px;flex:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B5230' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+.form-field label{font-weight:400;letter-spacing:.04em;}
+
+/* ── Onglets ── */
+.tabs{border-bottom:2px solid var(--ink);}
+.tab.active{background:var(--cuir-2);border-color:var(--cuir-2);color:#EAD6A6;border-bottom:2px solid var(--cuir-2);}
+
+/* ── Bibliothèque : les livres gardent la plume d'époque ── */
+.biblio-book-body{font-family:'IM Fell English',Georgia,serif;}
+
+/* ── Police lisible (Crimson Pro) pour les champs, tableaux et textes courants ;
+   IM Fell reste pour les titres en italique, la couverture et la Bibliothèque ── */
+.login-input, .agenda-event, .patrouille-create-card textarea, .patrouille-card textarea, .patrouille-selected-guard,
+.carte-filter-stack input, .carte-filter-stack select, .carte-editor-grid input, .carte-editor-grid select, .carte-editor-grid textarea,
+.carte-pin-row, .carte-report-choice, .missive-item, .missive-textarea, .search-wrap input, .filter-sel, .form-field input,
+.form-field select, .rel-summary, .rel-sel, .suivi-entry-form textarea, .patrouille-edit-readonly-row, .search, .badge,
+.fiche-link .fl-type, .rens-map-picker select, .rens-map-report-choice, .add-relation-form select, .add-rapport input,
+.add-rapport select, .add-rapport textarea, .rens-unread-fiche, .cork-member, .cork-rap, .rens-sec-sel option{font-family:'Crimson Pro',Georgia,serif;}
+
+/* ── Notifications ── */
+.toast{background:var(--parch);border:1px solid var(--bronze);border-left:3px solid var(--cuir-2);color:var(--ink);}
+
+/* ══ ÉCRANS MOYENS ET PETITS ═════════════════════════════════════════ */
+@media (max-width:800px){
+  body{font-size:16px;}
+  .header-top{padding:12px 14px 10px;flex-wrap:nowrap;}
+  .header-sceau{width:46px;height:50px;}
+  .header-title h1{font-size:1.2rem;}
+  .header-title p{font-size:.9rem;}
+  .nav-chapitres{flex-wrap:nowrap;overflow-x:auto;padding:14px 12px 0 16px;scrollbar-width:none;}
+  .nav-chapitres::-webkit-scrollbar{display:none;}
+  .chap-btn{flex:none;min-height:44px;padding:0 16px;font-size:.86rem;}
+  .nav-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 12px 0;}
+  .nav-btn{width:auto;font-size:.8rem;padding:8px 4px;}
+  .nav-btn .nav-icon,.nav-btn .nav-icon img{width:40px!important;height:40px!important;}
+  .main-layout{padding:18px 12px 20px;}
+  .content{padding:26px 16px 22px;min-height:0;box-shadow:0 0 0 4px var(--cuir),0 0 0 5px #8E6D3E,0 14px 30px rgba(0,0,0,.6),inset 0 0 50px rgba(110,70,20,.3);}
+  .coin{width:40px;height:40px;}
+  .coin-hg{top:-9px;left:-9px;} .coin-hd{top:-9px;right:-9px;} .coin-bg{bottom:-9px;left:-9px;} .coin-bd{bottom:-9px;right:-9px;}
+  .sect-header h2{font-size:1.65rem;}
+  .sect-header > p{font-size:1.02rem;}
+  .stat-chip,.stat{min-width:0;flex:1 1 40%;}
+  .stat-chip strong,.stat strong{font-size:1.4rem;}
+}
+@media (max-width:560px){
+  .session-id{display:none;}
+  .btn-profile{padding:0 .8rem;}
+}
+/* Registre de la Garde en fiches sur téléphone */
+@media (max-width:640px){
+  #page-garde #gar-page-1 table,#page-garde #gar-page-1 tbody{display:block;}
+  #page-garde #gar-page-1 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+  #page-garde #gar-page-1 tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:12px 0;}
+  #page-garde #gar-page-1 tbody td{display:block;padding:0;border:0;}
+  #page-garde #gar-page-1 tbody td.cell-name{flex:1 1 100%;}
+  #page-garde #gar-page-1 tbody td:nth-child(4){order:5;flex:1 1 100%;font-size:.92rem;}
+  #page-garde #gar-page-1 tbody td:nth-child(4) span{display:inline!important;margin-right:.3rem;font-size:.92rem!important;}
+  #page-garde #gar-page-1 tbody td.act{order:6;flex:1 1 100%;text-align:left;margin-top:4px;}
+  #gar-tab-1,#gar-tab-2{flex:1 1 0;font-size:.86rem!important;padding:.45rem .5rem!important;}
+  /* Tableau des renseignements : défile dans son cadre au lieu d'élargir l'écran */
+  .rens-table{display:block;overflow-x:auto;max-width:100%;}
+}
+@media (prefers-reduced-motion:reduce){
+  #couverture,#couverture *{animation:none!important;}
+}

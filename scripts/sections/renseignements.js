@@ -208,7 +208,7 @@ function rensRenderStats(){
     <div class="stat">Individus : <strong>${individus}</strong></div>
     <div class="stat">Groupes : <strong>${groupes}</strong></div>
     ${autres>0?`<div class="stat">Autres : <strong>${autres}</strong></div>`:''}
-    ${urgents>0?`<div class="stat" style="color:#7A1010;">🔴 Urgents : <strong>${urgents}</strong></div>`:''}
+    ${urgents>0?`<div class="stat" style="color:#7A1010;"><span><span class="goutte-cire" aria-hidden="true"></span> Urgents</span><strong>${urgents}</strong></div>`:''}
     ${RENS.readTrackingReady?`<div class="stat" id="rens-unread-stat" ${unread?'':'hidden'}>Non lus : <strong>${unread}</strong></div>`:''}
     <div class="stat">Rapports actifs : <strong>${nbRap}</strong></div>
     ${archivedCount>0?`<div class="stat">Archives : <strong>${archivedCount}</strong></div>`:''}`;
@@ -891,7 +891,7 @@ function buildFicheHTML(f, opts){
   const rels = RENS.relations.filter(r=>r.fiche_source===f.id || r.fiche_cible===f.id);
   const archived = rensIsArchived(f);
 
-  const badgeUrgente = f.urgente ? `<span class="badge badge-urgente">🔴 Urgente</span>` : '';
+  const badgeUrgente = f.urgente ? `<span class="badge badge-urgente"><span class="goutte-cire" aria-hidden="true"></span>Urgente</span>` : '';
   const badgeArchived = archived ? `<span class="badge badge-archive">Archivée</span>` : '';
   const badgeStatut  = f.statut && f.statut!=='neutre'
     ? `<span class="badge badge-${f.statut==='surveillance'?'surveille':f.statut==='recherche'?'recherche':f.statut==='verifie'?'verifie':'neutralise'}">${escH(rensStatusLabel(f.statut))}</span>` : '';

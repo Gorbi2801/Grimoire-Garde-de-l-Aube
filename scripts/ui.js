@@ -9,8 +9,10 @@ function switchSection(sec,btn){
   const page=document.getElementById('page-'+sec);
   if(!page)return;
   page.classList.add('active');
+  if(!btn)btn=document.querySelector(`.nav-sections .nav-btn[onclick^="switchSection('${sec}'"]`);
   if(btn)btn.classList.add('active');
   activeSection=sec;
+  syncChapitres();
   if(sec==='presences'&&typeof loadPresences==='function')loadPresences();
   if(sec==='absences'&&typeof loadAbsences==='function')loadAbsences();
   if(sec==='agenda'&&typeof loadAgenda==='function')loadAgenda();
@@ -28,7 +30,54 @@ function showProfilePage(){
   const page=document.getElementById('page-profile');
   if(page)page.classList.add('active');
   activeSection='profile';
+  syncChapitres();
   window.scrollTo({top:0,behavior:'smooth'});
+}
+// ══════════════════════════════════════════════════════════════════════
+//  CHAPITRES DU MENU (Service, Intendance, Ordre, Renseignement, Commandement)
+//  Chaque bouton de section porte data-chap ; seul le chapitre ouvert est affiché.
+//  Un chapitre sans aucune section accessible (droits du compte) est masqué.
+// ══════════════════════════════════════════════════════════════════════
+const CHAPITRES={service:'I · Service',intendance:'II · Intendance',ordre:'III · Ordre',renseignement:'IV · Renseignement',commandement:'V · Commandement'};
+const derniereSectionDuChapitre={};
+let activeChapitre='';
+function sectionsVisiblesDuChapitre(chap){
+  return [...document.querySelectorAll('.nav-sections .nav-btn')].filter(b=>b.dataset.chap===chap&&b.style.display!=='none');
+}
+function syncChapitres(){
+  const actif=document.querySelector('.nav-sections .nav-btn.active');
+  if(actif&&actif.dataset.chap){
+    activeChapitre=actif.dataset.chap;
+    derniereSectionDuChapitre[activeChapitre]=actif;
+  }
+  const chapBtns=[...document.querySelectorAll('#navChapitres .chap-btn')];
+  chapBtns.forEach(b=>{b.hidden=sectionsVisiblesDuChapitre(b.dataset.chap).length===0;});
+  if(!activeChapitre||!sectionsVisiblesDuChapitre(activeChapitre).length){
+    const premier=chapBtns.find(b=>!b.hidden);
+    activeChapitre=premier?premier.dataset.chap:'';
+  }
+  chapBtns.forEach(b=>{
+    const on=b.dataset.chap===activeChapitre;
+    b.classList.toggle('active',on);
+    if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.nav-sections .nav-btn').forEach(b=>{
+    b.classList.toggle('hors-chapitre',!!b.dataset.chap&&b.dataset.chap!==activeChapitre);
+  });
+  const titre=document.getElementById('chapitreTitre');
+  if(titre)titre.textContent=activeChapitre&&activeSection!=='profile'?`Chapitre ${CHAPITRES[activeChapitre]}`:'';
+  // Sur téléphone, les chapitres défilent sur le côté : on garde le chapitre ouvert en vue
+  const nav=document.getElementById('navChapitres');
+  const on=nav&&nav.querySelector('.chap-btn.active');
+  if(on&&nav.scrollWidth>nav.clientWidth+1)nav.scrollLeft=Math.max(0,on.offsetLeft-nav.offsetLeft-12);
+}
+function switchChapitre(chap){
+  const visibles=sectionsVisiblesDuChapitre(chap);
+  if(!visibles.length)return;
+  const memo=derniereSectionDuChapitre[chap];
+  const btn=memo&&visibles.includes(memo)?memo:visibles[0];
+  const sec=btn.getAttribute('onclick')?.match(/switchSection\('([^']+)'/)?.[1];
+  if(sec)switchSection(sec,btn);
 }
 // ══════════════════════════════════════════════════════════════════════
 //  ÉDITION D'ENTRÉES EXISTANTES (formulaires d'ajout réutilisés)

@@ -252,6 +252,7 @@ function applySectionAccess(){
     const sec=page.id.replace(/^page-/,'');
     page.style.display=canAccessSection(sec)?'':'none';
   });
+  if(typeof syncChapitres==='function')syncChapitres();
 }
 
 function activateFirstAllowedSection(){
