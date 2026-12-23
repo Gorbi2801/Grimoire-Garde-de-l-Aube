@@ -41,7 +41,6 @@
   const TABLE_REFRESH_MAP={
     mk_citoyens:['citoyens'],
     mk_transactions:['commerces'],
-    mk_cour:['cour'],
     mk_diplomatie:['diplomatie'],
     mk_lois:['lois','suivi'],
     mk_inventaire:['inventaire'],
@@ -61,8 +60,6 @@
     mk_rens_relations:['renseignements'],
     mk_rens_rapport_liens:['renseignements'],
     mk_rens_rapport_rapport:['renseignements'],
-    mk_rens_map_nodes:['renseignements'],
-    mk_rens_map_links:['renseignements'],
     mk_rens_attachments:['renseignements'],
     mk_rens_separateurs:['renseignements'],
     mk_map_pins:['carte'],

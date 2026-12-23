@@ -10,8 +10,6 @@ const RENS = {
   relations:      [],   // mk_rens_relations
   rapportLiens:   [],   // mk_rens_rapport_liens (rapport → fiche)
   rapportRapport: [],   // mk_rens_rapport_rapport (rapport → rapport)
-  mapNodes:       [],   // mk_rens_map_nodes
-  mapLinks:       [],   // mk_rens_map_links
   attachments:    [],   // mk_rens_attachments
   reportReads:    [],   // mk_rens_report_reads, personnel au compte connecté
   reportReadIds:  new Set(),
@@ -162,14 +160,12 @@ async function rensLoadReportReads(){
 
 async function rensLoad(){
   RENS.mapReady = true;
-  const [rf, rr, rl, rpl, rrp, mn, ml, atts, reads, sep] = await Promise.all([
+  const [rf, rr, rl, rpl, rrp, atts, reads, sep] = await Promise.all([
     sbGet('mk_rens_fiches','?select=*&order=created_at.desc'),
     sbGet('mk_rens_rapports','?select=*&order=created_at.desc'),
     sbGet('mk_rens_relations','?select=*'),
     rensOptionalGet('mk_rens_rapport_liens','?select=*'),
     rensOptionalGet('mk_rens_rapport_rapport','?select=*'),
-    rensOptionalGet('mk_rens_map_nodes','?select=*&order=created_at.asc'),
-    rensOptionalGet('mk_rens_map_links','?select=*'),
     rensLoadAttachments(),
     rensLoadReportReads(),
     rensOptionalGet('mk_rens_separateurs','?select=*&order=ordre.asc')
@@ -179,8 +175,6 @@ async function rensLoad(){
   RENS.relations       = rl  || [];
   RENS.rapportLiens    = rpl || [];
   RENS.rapportRapport  = rrp || [];
-  RENS.mapNodes        = mn  || [];
-  RENS.mapLinks        = ml  || [];
   RENS.attachments     = atts || [];
   RENS.reportReads     = reads || [];
   RENS.separateurs     = sep || [];
