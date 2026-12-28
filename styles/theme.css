@@ -10,16 +10,82 @@
   --cuir:#1C1A17; --cuir-2:#2A251F;
   --bronze:#B08D57; --bronze-clair:#DCC594; --bronze-sombre:#6B5230; --bronze-texte:#B9A57E;
   --flamme:#E59A2F;
-  --filet:#B9A479; --champ:#E8DDC2; --champ-bord:#987B4C;
+  --filet:#A88F63; --champ:#D9C6A1; --champ-bord:#80653B;
   /* Anciens noms, retouchés pour le parchemin vieilli */
-  --parch:#E3D5B5; --parch-dark:#D7C6A1; --parch-deep:#C9B48A;
+  --parch:#D3BE97; --parch-dark:#C8B18A; --parch-deep:#B99F74;
   --green:#2A251F; --green-light:#3A332A; --green-dark:#1C1A17;
   --brown:#7A1010; --brown-light:#962020; --brown-dark:#4A0808;
   --gold:#B08D57; --gold-light:#E8D3A2;
-  --ink:#2B2118; --ink-mid:#5C4A3A; --ink-faint:#4F3F2E;
+  --ink:#261C13; --ink-mid:#4A3929; --ink-faint:#463525;
   --border-g:rgba(110,82,48,.38); --border-b:rgba(122,16,16,.35);
-  --panel:#D6C6A2;
+  --panel:#C9B48D;
 }
+
+/* ══ FONDS TANNÉS ═══════════════════════════════════════════════════
+   Les fonds clairs écrits en dur dans main.css et renseignements.css, repris en plus brun
+   (même sélecteur, même transparence). Placés avant les règles du thème pour lui laisser le dernier mot. */
+.auth-card{background:rgba(214,196,160,0.92);}
+.content{background:rgba(212,192,152,0.55);}
+.login-box{background:rgba(212,192,152,0.58);}
+.login-input{background:rgba(200,178,134,0.40);}
+.stat-chip{background:rgba(200,178,134,0.38);}
+.profile-card{background:rgba(200,178,134,0.35);}
+.profile-perms{background:rgba(212,192,152,0.45);}
+.presence-current{background:rgba(212,192,152,0.52);}
+.presence-summary-item{background:rgba(212,192,152,0.4);}
+.presence-logs-table-wrap{background:rgba(212,192,152,0.28);}
+.agenda-view-tabs{background:rgba(200,178,134,0.32);}
+.agenda-calendar-card,.agenda-detail-card{background:rgba(200,178,134,0.35);}
+.agenda-day{background:rgba(212,192,152,0.42);}
+.agenda-day.outside{background:rgba(200,178,134,0.22);}
+.agenda-event{background:rgba(214,196,160,0.82);}
+.agenda-description{background:rgba(212,192,152,0.48);}
+.patrouille-selected-members{background:rgba(212,192,152,0.35);}
+.patrouille-selected-guard{background:rgba(200,178,134,0.55);}
+.patrouille-guard{background:rgba(212,192,152,0.42);}
+.patrouille-members span{background:rgba(212,192,152,0.48);}
+.carte-sidebar{background:rgba(200,178,134,0.34);}
+.carte-pin-row{background:rgba(212,192,152,0.44);}
+.carte-editor,.carte-readonly{background:rgba(200,178,134,0.38);}
+.carte-report-selected{background:rgba(214,196,160,0.58);}
+.carte-report-picker select{background:rgba(214,196,160,0.78);}
+.carte-report-choice{background:rgba(214,196,160,0.76);}
+.missive-list{background:rgba(200,178,134,0.24);}
+.missive-body{background:rgba(212,192,152,0.52);}
+.search-wrap{background:rgba(200,178,134,0.42);}
+.filter-sel{background:rgba(200,178,134,0.42);}
+tbody tr:nth-child(even){background:rgba(200,178,134,0.38);}
+.biblio-book{background:rgba(200,178,134,0.12);}
+.biblio-table-wrap{background:rgba(212,192,152,0.42);}
+.biblio-table tr:nth-child(even) td{background:rgba(200,178,134,0.28);}
+.biblio-command-list li{background:rgba(200,178,134,0.24);}
+.biblio-figure{background:rgba(212,192,152,0.46);}
+.suivi-stat{background:rgba(212,192,152,0.52);}
+.suivi-entry{background:rgba(212,192,152,0.48);}
+.rens-map-report-choice{background:rgba(214,196,160,.78);}
+.rens-map-shell{background:linear-gradient(135deg,rgba(206,188,152,.82),rgba(176,156,116,.76));}
+.rens-map-empty{background:rgba(214,196,160,.78);}
+.rens-attachment-item{background:rgba(214,196,160,.74);}
+.rens-archives-body{background:rgba(214,196,160,.48);}
+
+/* Couleurs d'étiquettes un peu plus soutenues, pour rester lisibles sur le parchemin tanné */
+.patrouille-selected-guard strong{color:#6E1E1E;}
+.badge-libre{color:#1F4410;}
+.badge-en-vente{color:#4E3200;}
+.badge-active{color:#1F4410;}
+.badge-surveillance{color:#4E3200;}
+.badge-cat-equip{color:#36362F;}
+.badge-cat-potions{color:#452A60;}
+.badge-cat-nourriture{color:#1F4410;}
+.badge-cat-ingredient{color:#4E3200;}
+.badge-amical{color:#2A4A1C;}
+.badge-hostile{color:#4E3200;}
+.badge-confirme{color:#1F4410;}
+.badge-verifie{color:#1F4410;}
+.badge-nonverif{color:#4E3200;}
+.badge-surveille{color:#4E3200;}
+.badge-neutralise{color:#1F4410;}
+.badge-nonlu{color:#472D02;}
 
 body{background:var(--cuir) url('../assets/cuir_noir.jpg');font-family:'Crimson Pro',Georgia,serif;font-size:17px;line-height:1.6;color:var(--ink);}
 body::before,body::after{display:none;}
@@ -78,7 +144,7 @@ body::before,body::after{display:none;}
 .auth-gate::before{background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.55) 100%);}
 .auth-card{
   width:min(460px,100%);padding:1.6rem 1.7rem 1.7rem;
-  background:#E6E1D8 url('../assets/parchemin.jpg');background-blend-mode:multiply;border:1px solid #5E4628;
+  background:#DACAAE url('../assets/parchemin.jpg');background-blend-mode:multiply;border:1px solid #5E4628;
   box-shadow:0 0 0 5px var(--cuir),0 0 0 6px #8E6D3E,0 16px 34px rgba(0,0,0,.6),inset 0 0 50px rgba(110,70,20,.3);
 }
 .auth-sceau{position:absolute;top:-34px;right:-28px;width:92px;height:100px;object-fit:contain;transform:rotate(10deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));pointer-events:none;}
@@ -87,6 +153,7 @@ body::before,body::after{display:none;}
 .auth-card p{max-width:34ch;}
 .login-row{flex-direction:column;gap:.2rem;margin-bottom:.7rem;}
 .login-label{font-family:'Eagle Lake',serif;font-size:.8rem;color:#4A3A28;}
+input::placeholder,textarea::placeholder{color:#6B5538;opacity:1;}
 .login-input{min-height:44px;padding:0 .75rem;background:var(--champ);border:1px solid var(--champ-bord);font-family:'Crimson Pro',Georgia,serif;font-size:1.06rem;color:var(--ink);}
 .login-input:focus{border-color:var(--bronze-sombre);}
 .btn-login{width:100%;min-height:46px;margin-top:.3rem;font-size:1.05rem;padding:0 1rem;}
@@ -141,7 +208,7 @@ header{background:none;border-bottom:0;box-shadow:none;}
 .main-layout{padding:22px clamp(16px,3vw,36px) 32px;}
 .content{
   position:relative;min-height:calc(100vh - 330px);padding:40px clamp(18px,4vw,54px) 44px;
-  background:#E6E1D8 url('../assets/parchemin.jpg');background-blend-mode:multiply;border:1px solid #5E4628;
+  background:#DACAAE url('../assets/parchemin.jpg');background-blend-mode:multiply;border:1px solid #5E4628;
   box-shadow:0 0 0 6px var(--cuir),0 0 0 7px #8E6D3E,0 20px 44px rgba(0,0,0,.65),inset 0 0 80px rgba(110,70,20,.32);
 }
 .coin{
@@ -167,8 +234,8 @@ header{background:none;border-bottom:0;box-shadow:none;}
 .sect-stats,.stats{gap:14px;flex-wrap:wrap;margin-top:1rem;}
 .stat-chip,.stat{
   display:flex;flex-direction:column;justify-content:center;min-width:150px;padding:.55rem 1.1rem .65rem;
-  border:1px solid var(--champ-bord);background:rgba(255,250,235,.14);
-  box-shadow:inset 0 0 0 3px rgba(255,250,235,.2),inset 0 0 0 4px rgba(168,140,92,.45);
+  border:1px solid var(--champ-bord);background:rgba(226,206,166,.3);
+  box-shadow:inset 0 0 0 3px rgba(226,206,166,.4),inset 0 0 0 4px rgba(168,140,92,.45);
   font-family:'IM Fell English',Georgia,serif;font-style:italic;font-weight:400;font-size:1rem;color:var(--ink-mid);
 }
 .stat-chip strong,.stat strong{font-family:'Eagle Lake',serif;font-style:normal;font-weight:400;font-size:1.7rem;line-height:1.2;color:var(--ink);}
@@ -176,18 +243,18 @@ header{background:none;border-bottom:0;box-shadow:none;}
 /* ── Tableaux : registre réglé ── */
 .table-wrap{border:0;overflow-x:auto;}
 thead th{
-  background:#D2BF97;color:var(--ink-mid);font-weight:400;font-size:.86rem;letter-spacing:.04em;text-align:left;
+  background:#BFA679;color:var(--ink);font-weight:400;font-size:.86rem;letter-spacing:.04em;text-align:left;
   border-right:0;border-bottom:2px solid var(--ink);padding:.6rem .8rem;
 }
 tbody tr{border-bottom:1px solid var(--filet);}
-tbody tr:nth-child(even){background:rgba(255,250,235,.1);}
+tbody tr:nth-child(even){background:rgba(226,206,166,.28);}
 tbody tr:hover{background:rgba(110,82,48,.08);}
 tbody tr:last-child{border-bottom:2px solid var(--ink);}
 tbody td{padding:.6rem .8rem;}
 .cell-name{font-weight:600;font-size:1.06rem;}
 .cell-meta{font-weight:400;}
 .lois-cat-row td{background:var(--cuir-2);color:var(--bronze-clair);}
-.biblio-table th{background:#D2BF97;color:var(--ink-mid);border-bottom:2px solid var(--ink);}
+.biblio-table th{background:#BFA679;color:var(--ink);border-bottom:2px solid var(--ink);}
 .presence-logs-table .presence-log-sort{color:var(--ink-mid);}
 .presence-logs-table .presence-log-sort:hover{color:var(--ink);}
 .superadmin-selected-row{background:rgba(229,154,47,.16)!important;}
@@ -195,7 +262,7 @@ tbody td{padding:.6rem .8rem;}
 /* ── Étiquettes gravées et statuts ── */
 .badge{font-family:'Crimson Pro',Georgia,serif;font-style:normal;font-size:.92rem;letter-spacing:0;padding:.02rem .5rem;border-radius:2px;}
 #page-garde .badge,#page-inventaire .badge{font-size:.95rem;padding:.02rem .55rem;}
-.badge-tag{background:rgba(255,250,235,.28);color:#3E3022;border-color:#9C7E4E;}
+.badge-tag{background:rgba(226,206,166,.55);color:#3E3022;border-color:#9C7E4E;}
 .badge-absent{background:var(--brown);color:#F3E6CC;border-color:var(--brown);font-size:.74rem!important;letter-spacing:.07em;text-transform:uppercase;margin-left:.45rem;vertical-align:2px;}
 .badge-urgente{display:inline-flex;align-items:center;gap:.35rem;}
 .goutte-cire{
@@ -223,7 +290,7 @@ tbody td{padding:.6rem .8rem;}
 .btn-sort{background:var(--champ);border-color:var(--champ-bord);}
 
 /* ── Formulaires, recherche, filtres ── */
-.add-form-wrap{background:rgba(255,250,235,.16);border:1px solid var(--champ-bord);border-top:2px solid var(--cuir-2);}
+.add-form-wrap{background:rgba(226,206,166,.32);border:1px solid var(--champ-bord);border-top:2px solid var(--cuir-2);}
 .add-form-head:hover{background:rgba(110,82,48,.08);}
 .add-form-head span{color:var(--ink);}
 .add-form-body{border-top-color:var(--filet);}
