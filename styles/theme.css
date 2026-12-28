@@ -10,15 +10,15 @@
   --cuir:#1C1A17; --cuir-2:#2A251F;
   --bronze:#B08D57; --bronze-clair:#DCC594; --bronze-sombre:#6B5230; --bronze-texte:#B9A57E;
   --flamme:#E59A2F;
-  --filet:#CDBB95; --champ:#F6EFDD; --champ-bord:#A88C5C;
+  --filet:#B9A479; --champ:#E8DDC2; --champ-bord:#987B4C;
   /* Anciens noms, retouchés pour le parchemin vieilli */
-  --parch:#F4ECD8; --parch-dark:#EADFC4; --parch-deep:#DCCBA6;
+  --parch:#E3D5B5; --parch-dark:#D7C6A1; --parch-deep:#C9B48A;
   --green:#2A251F; --green-light:#3A332A; --green-dark:#1C1A17;
   --brown:#7A1010; --brown-light:#962020; --brown-dark:#4A0808;
   --gold:#B08D57; --gold-light:#E8D3A2;
   --ink:#2B2118; --ink-mid:#5C4A3A; --ink-faint:#4F3F2E;
   --border-g:rgba(110,82,48,.38); --border-b:rgba(122,16,16,.35);
-  --panel:#E6DAC0;
+  --panel:#D6C6A2;
 }
 
 body{background:var(--cuir) url('../assets/cuir_noir.jpg');font-family:'Crimson Pro',Georgia,serif;font-size:17px;line-height:1.6;color:var(--ink);}
@@ -78,7 +78,7 @@ body::before,body::after{display:none;}
 .auth-gate::before{background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.55) 100%);}
 .auth-card{
   width:min(460px,100%);padding:1.6rem 1.7rem 1.7rem;
-  background:#E7DBC0 url('../assets/parchemin.jpg');border:1px solid #5E4628;
+  background:#E6E1D8 url('../assets/parchemin.jpg');background-blend-mode:multiply;border:1px solid #5E4628;
   box-shadow:0 0 0 5px var(--cuir),0 0 0 6px #8E6D3E,0 16px 34px rgba(0,0,0,.6),inset 0 0 50px rgba(110,70,20,.3);
 }
 .auth-sceau{position:absolute;top:-34px;right:-28px;width:92px;height:100px;object-fit:contain;transform:rotate(10deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));pointer-events:none;}
@@ -141,7 +141,7 @@ header{background:none;border-bottom:0;box-shadow:none;}
 .main-layout{padding:22px clamp(16px,3vw,36px) 32px;}
 .content{
   position:relative;min-height:calc(100vh - 330px);padding:40px clamp(18px,4vw,54px) 44px;
-  background:#E7DBC0 url('../assets/parchemin.jpg');border:1px solid #5E4628;
+  background:#E6E1D8 url('../assets/parchemin.jpg');background-blend-mode:multiply;border:1px solid #5E4628;
   box-shadow:0 0 0 6px var(--cuir),0 0 0 7px #8E6D3E,0 20px 44px rgba(0,0,0,.65),inset 0 0 80px rgba(110,70,20,.32);
 }
 .coin{
@@ -167,8 +167,8 @@ header{background:none;border-bottom:0;box-shadow:none;}
 .sect-stats,.stats{gap:14px;flex-wrap:wrap;margin-top:1rem;}
 .stat-chip,.stat{
   display:flex;flex-direction:column;justify-content:center;min-width:150px;padding:.55rem 1.1rem .65rem;
-  border:1px solid var(--champ-bord);background:rgba(255,250,235,.28);
-  box-shadow:inset 0 0 0 3px rgba(255,250,235,.35),inset 0 0 0 4px rgba(168,140,92,.45);
+  border:1px solid var(--champ-bord);background:rgba(255,250,235,.14);
+  box-shadow:inset 0 0 0 3px rgba(255,250,235,.2),inset 0 0 0 4px rgba(168,140,92,.45);
   font-family:'IM Fell English',Georgia,serif;font-style:italic;font-weight:400;font-size:1rem;color:var(--ink-mid);
 }
 .stat-chip strong,.stat strong{font-family:'Eagle Lake',serif;font-style:normal;font-weight:400;font-size:1.7rem;line-height:1.2;color:var(--ink);}
@@ -176,18 +176,18 @@ header{background:none;border-bottom:0;box-shadow:none;}
 /* ── Tableaux : registre réglé ── */
 .table-wrap{border:0;overflow-x:auto;}
 thead th{
-  background:#E3D5B5;color:var(--ink-mid);font-weight:400;font-size:.86rem;letter-spacing:.04em;text-align:left;
+  background:#D2BF97;color:var(--ink-mid);font-weight:400;font-size:.86rem;letter-spacing:.04em;text-align:left;
   border-right:0;border-bottom:2px solid var(--ink);padding:.6rem .8rem;
 }
 tbody tr{border-bottom:1px solid var(--filet);}
-tbody tr:nth-child(even){background:rgba(255,250,235,.2);}
+tbody tr:nth-child(even){background:rgba(255,250,235,.1);}
 tbody tr:hover{background:rgba(110,82,48,.08);}
 tbody tr:last-child{border-bottom:2px solid var(--ink);}
 tbody td{padding:.6rem .8rem;}
 .cell-name{font-weight:600;font-size:1.06rem;}
 .cell-meta{font-weight:400;}
 .lois-cat-row td{background:var(--cuir-2);color:var(--bronze-clair);}
-.biblio-table th{background:#E3D5B5;color:var(--ink-mid);border-bottom:2px solid var(--ink);}
+.biblio-table th{background:#D2BF97;color:var(--ink-mid);border-bottom:2px solid var(--ink);}
 .presence-logs-table .presence-log-sort{color:var(--ink-mid);}
 .presence-logs-table .presence-log-sort:hover{color:var(--ink);}
 .superadmin-selected-row{background:rgba(229,154,47,.16)!important;}
@@ -195,7 +195,7 @@ tbody td{padding:.6rem .8rem;}
 /* ── Étiquettes gravées et statuts ── */
 .badge{font-family:'Crimson Pro',Georgia,serif;font-style:normal;font-size:.92rem;letter-spacing:0;padding:.02rem .5rem;border-radius:2px;}
 #page-garde .badge,#page-inventaire .badge{font-size:.95rem;padding:.02rem .55rem;}
-.badge-tag{background:rgba(255,250,235,.45);color:#3E3022;border-color:#9C7E4E;}
+.badge-tag{background:rgba(255,250,235,.28);color:#3E3022;border-color:#9C7E4E;}
 .badge-absent{background:var(--brown);color:#F3E6CC;border-color:var(--brown);font-size:.74rem!important;letter-spacing:.07em;text-transform:uppercase;margin-left:.45rem;vertical-align:2px;}
 .badge-urgente{display:inline-flex;align-items:center;gap:.35rem;}
 .goutte-cire{
@@ -223,7 +223,7 @@ tbody td{padding:.6rem .8rem;}
 .btn-sort{background:var(--champ);border-color:var(--champ-bord);}
 
 /* ── Formulaires, recherche, filtres ── */
-.add-form-wrap{background:rgba(255,250,235,.3);border:1px solid var(--champ-bord);border-top:2px solid var(--cuir-2);}
+.add-form-wrap{background:rgba(255,250,235,.16);border:1px solid var(--champ-bord);border-top:2px solid var(--cuir-2);}
 .add-form-head:hover{background:rgba(110,82,48,.08);}
 .add-form-head span{color:var(--ink);}
 .add-form-body{border-top-color:var(--filet);}
